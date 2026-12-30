@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sarc-fusenet"
+version = "0.1.0"
+description = "Sarcasm-Aware Residual Context Fusion Network for Hindi–English code-mixed hate speech, target and severity detection."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "torch>=2.1", "transformers>=4.40", "tokenizers>=0.15", "numpy", "pandas>=2.0", "scikit-learn>=1.3", "scipy",
+  "pyyaml", "openpyxl", "emoji>=2.0", "tqdm", "matplotlib",
+]
+[project.optional-dependencies]
+explain = ["lime"]
+serve = ["fastapi", "uvicorn", "httpx"]
+dev = ["pytest"]
+[project.scripts]
+sarc-fusenet = "sarc_fusenet.cli:main"
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["sarc_fusenet*"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "src"]
